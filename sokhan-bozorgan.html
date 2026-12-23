@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سخن بزرگان</title>
+<meta name="claude:search" content="بازی فارسی چهارگزینه‌ای سخنان افراد مشهور. بازیکن حدس می‌زند هر جمله از کیست. منو، امتیاز و مرحله دارد.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#f6efe2;--card:#fffaf0;--text:#2b2118;--accent:#a8581f;--ok:#2e7d4f;--no:#b23a3a;color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1612;--card:#28211b;--text:#f3e9da;--accent:#e2974f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1612;--card:#28211b;--text:#f3e9da;--accent:#e2974f;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+main{max-width:460px;margin:auto;padding:20px;text-align:center}
+.card{background:var(--card);border:2px solid var(--accent);border-radius:18px;padding:22px;margin:14px 0;font-size:1.25rem;font-weight:700}
+button{display:block;width:100%;margin:10px 0;padding:13px;font:inherit;border-radius:12px;border:1px solid var(--accent);background:var(--card);color:var(--text);cursor:pointer}
+button.ok{background:var(--ok);color:#fff}button.no{background:var(--no);color:#fff}
+button:disabled{cursor:default}
+.row{display:flex;justify-content:space-between}
+h1{color:var(--accent)}footer{margin-top:24px;opacity:.75;font-size:.85rem}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%3E%3Crect%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27%230f4c75%27/%3E%3Cg%20fill%3D%27%23127c86%27%20stroke%3D%27%23d4af37%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M20%2020h40v40H20z%27/%3E%3Cpath%20d%3D%27M40%2012L68%2040L40%2068L12%2040z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M20%2020h40v40H20z%27%20fill%3D%27none%27%20stroke%3D%27%23d4af37%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2740%27%20r%3D%279%27%20fill%3D%27%23f3e3b5%27/%3E%3Cg%20fill%3D%27%23d4af37%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%270%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2780%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%2780%27%20r%3D%278%27/%3E%3C/g%3E%3C/svg%3E")}main>#app,footer{background:var(--bg);border:3px double #d4af37;border-radius:24px;padding:14px}footer{display:block}
+</style>
+</head>
+<body>
+<main><div id="app"></div><footer>سازنده کارن کریمی</footer></main>
+<script>
+const Q=[
+["آنچه برای خود می‌پسندی برای دیگران بپسند و آنچه برای خود نمی‌پسندی برای دیگران مپسند","امام علی (ع)","امام حسن (ع)","امام صادق (ع)","امام رضا (ع)"],
+["ارزش هر انسان به اندازهٔ چیزی است که آن را نیکو می‌داند","امام علی (ع)","امام سجاد (ع)","امام باقر (ع)","امام کاظم (ع)"],
+["فرصت‌ها همچون ابر می‌گذرند","امام علی (ع)","امام حسین (ع)","امام جواد (ع)","امام هادی (ع)"],
+["اگر دین ندارید، دست‌کم در دنیای خود آزاده باشید","امام حسین (ع)","امام حسن (ع)","امام سجاد (ع)","امام رضا (ع)"],
+["مردم را با چیزی غیر از زبانتان (با رفتارتان) دعوت کنید","امام صادق (ع)","امام عسکری (ع)","امام جواد (ع)","امام هادی (ع)"],
+["من برای کامل کردن مکارم اخلاق برانگیخته شدم","حضرت محمد (ص)","حضرت عیسی (ع)","حضرت موسی (ع)","حضرت ابراهیم (ع)"],
+["طلب دانش بر هر مسلمانی واجب است","حضرت محمد (ص)","امام باقر (ع)","امام کاظم (ع)","امام حسن (ع)"],
+["هر کس از شما بی‌گناه است، نخستین سنگ را بزند","حضرت عیسی (ع)","حضرت موسی (ع)","حضرت سلیمان (ع)","حضرت داوود (ع)"],
+["پروردگارا، سینه‌ام را گشاده گردان","حضرت موسی (ع)","حضرت نوح (ع)","حضرت یونس (ع)","حضرت ایوب (ع)"],
+["من غروب‌کنندگان را دوست ندارم","حضرت ابراهیم (ع)","حضرت یوسف (ع)","حضرت نوح (ع)","حضرت صالح (ع)"],
+["امروز هیچ سرزنشی بر شما نیست","حضرت یوسف (ع)","حضرت یعقوب (ع)","حضرت ایوب (ع)","حضرت هود (ع)"],
+["خداوند این کشور را از دشمن، خشکسالی و دروغ نگاه دارد","داریوش بزرگ","کوروش بزرگ","انوشیروان","اردشیر بابکان"],
+["تو کز محنت دیگران بی‌غمی، نشاید که نامت نهند آدمی","سعدی","حافظ","فردوسی","عطار"],
+["درخت دوستی بنشان که کام دل به بار آرد","حافظ","سعدی","خیام","نظامی"],
+["این یک دم عمر را غنیمت شمریم","خیام","رودکی","سنایی","جامی"],
+["تو برای وصل کردن آمدی، نی برای فصل کردن آمدی","مولوی","عطار","سنایی","حافظ"],
+["بسی رنج بردم در این سال سی","فردوسی","نظامی","رودکی","سعدی"],
+["توانا بود هر که دانا بود","فردوسی","سعدی","حافظ","مولوی"],
+["بنی‌آدم اعضای یک پیکرند","سعدی","فردوسی","نظامی","خیام"],
+["می‌اندیشم، پس هستم","دکارت","کانت","ارسطو","نیچه"],
+["زندگی نیازموده ارزش زیستن ندارد","سقراط","افلاطون","ارسطو","اپیکور"],
+["تخیل مهم‌تر از دانش است","اینشتین","نیوتن","ادیسون","داروین"],
+["آمدم، دیدم، پیروز شدم","ژولیوس سزار","ناپلئون","اسکندر","هانیبال"],
+["اگر دورتر دیده‌ام، از ایستادن بر شانهٔ غول‌هاست","نیوتن","گالیله","کپلر","اینشتین"],
+["دانش، قدرت است","فرانسیس بیکن","جان لاک","ولتر","هیوم"],
+["بودن یا نبودن، مسئله این است","شکسپیر","گوته","دانته","تولستوی"],
+["میازار موری که دانه‌کش است","فردوسی","خیام","عطار","رودکی"],
+["از محبت خارها گل می‌شود","مولوی","حافظ","جامی","سنایی"],
+["سفر هزار فرسنگی با یک گام آغاز می‌شود","لائوتسه","کنفوسیوس","بودا","سون تزو"],
+["به من تکیه‌گاهی بدهید تا زمین را جابه‌جا کنم","ارشمیدس","فیثاغورس","اقلیدس","تالس"],
+["انسان آزاد زاده می‌شود و همه‌جا در زنجیر است","روسو","ولتر","مارکس","منتسکیو"],
+["رؤیایی دارم","مارتین لوتر کینگ","گاندی","ماندلا","لینکلن"]];
+const app=document.getElementById('app'),fa=n=>n.toLocaleString('fa-IR');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let list,i,score;
+let best=0;try{best=+localStorage.getItem('best')||0}catch(e){}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;app.appendChild(e);return e}
+function menu(){app.innerHTML='';el('h1','📜 سخن بزرگان');el('p','حدس بزن هر سخن از کیست!');el('p','بهترین امتیاز: '+fa(best));
+[['بازی کوتاه (۱۰ سؤال)',10],['بازی متوسط (۲۰ سؤال)',20],['بازی کامل ('+fa(Q.length)+' سؤال)',Q.length]].forEach(([t,n])=>el('button',t).onclick=()=>{list=mix(Q).slice(0,n);i=0;score=0;show()})}
+function show(){app.innerHTML='';const q=list[i];
+el('p','سؤال '+fa(i+1)+' از '+fa(list.length)+' · امتیاز: '+fa(score));el('div','«'+q[0]+'»','card');
+const bs=mix(q.slice(1)).map(o=>{const b=el('button',o);b.onclick=()=>{bs.forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.className='ok'});
+if(o===q[1])score++;else b.className='no';
+el('button',i+1<list.length?'بعدی ⬅':'دیدن نتیجه').onclick=()=>{++i<list.length?show():end()}};return b});
+el('button','منو').onclick=menu}
+function end(){app.innerHTML='';if(score>best){best=score;try{localStorage.setItem('best',best)}catch(e){}}
+el('h1','🏆 پایان');el('div',fa(score)+' از '+fa(list.length),'card');el('p',score===list.length?'عالی بود!':score>=list.length/2?'آفرین، خوب بود!':'دوباره امتحان کن!');el('button','بازگشت به منو').onclick=menu}
+menu();
+</script>
+</body>
+</html>
